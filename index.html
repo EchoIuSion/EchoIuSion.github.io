@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#eef1f8" />
+<meta name="theme-color" content="#0a0f1e" />
 <title>劉Okの影院 · Frosted Glass — 4K影视接口导航</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg" />
 <link rel="apple-touch-icon" href="favicon.jpg" />
@@ -25,17 +25,17 @@
    ============================================================ */
 
 :root {
-  --t1: #0f172a;
-  --t2: #475569;
-  --t3: #94a3b8;
+  --t1: #f1f5f9;
+  --t2: #b6c2d9;
+  --t3: #7e8ba6;
 
-  --glass: rgba(255, 255, 255, 0.55);
-  --glass-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+  --glass: rgba(22, 30, 52, 0.62);
+  --glass-strong: rgba(30, 41, 68, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 
-  --accent: #6366f1;
-  --accent2: #a855f7;
+  --accent: #818cf8;
+  --accent2: #c084fc;
   --grad: linear-gradient(135deg, #6366f1, #a855f7);
 
   --radius: 24px;
@@ -54,7 +54,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  background: #eef1f8;
+  background: #0a0f1e;
   min-height: 100vh;
 }
 
@@ -63,18 +63,18 @@ body::before {
   content: '';
   position: fixed; inset: 0; z-index: -1;
   background:
-    radial-gradient(720px 520px at 12% 8%, rgba(165, 180, 252, 0.55), transparent 62%),
-    radial-gradient(680px 560px at 88% 14%, rgba(249, 168, 212, 0.45), transparent 60%),
-    radial-gradient(760px 600px at 78% 82%, rgba(103, 232, 249, 0.42), transparent 62%),
-    radial-gradient(620px 520px at 18% 88%, rgba(253, 230, 138, 0.38), transparent 60%),
-    linear-gradient(160deg, #eef2fb 0%, #f6f0fa 50%, #edf6f9 100%);
+    radial-gradient(720px 520px at 12% 8%, rgba(99, 102, 241, 0.55), transparent 64%),
+    radial-gradient(680px 560px at 88% 14%, rgba(217, 70, 239, 0.42), transparent 62%),
+    radial-gradient(760px 600px at 78% 82%, rgba(34, 211, 238, 0.38), transparent 64%),
+    radial-gradient(620px 520px at 18% 88%, rgba(245, 158, 11, 0.28), transparent 62%),
+    linear-gradient(160deg, #070b16 0%, #0c1022 50%, #08101c 100%);
 }
 
-::selection { background: rgba(99, 102, 241, 0.22); color: var(--t1); }
+::selection { background: rgba(129, 140, 248, 0.35); color: var(--t1); }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
-::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); background-clip: content-box; border: 2px solid transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); background-clip: content-box; border: 2px solid transparent; }
 
 .container { max-width: var(--container); margin: 0 auto; padding: 0 28px; }
 
@@ -83,8 +83,8 @@ body::before {
   position: sticky; top: 0; z-index: 100;
   backdrop-filter: blur(24px) saturate(1.7);
   -webkit-backdrop-filter: blur(24px) saturate(1.7);
-  background: rgba(255, 255, 255, 0.45);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(12, 18, 34, 0.58);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand {
@@ -94,22 +94,22 @@ body::before {
 }
 .brand-mark {
   width: 32px; height: 32px; border-radius: 10px; object-fit: cover;
-  box-shadow: 0 4px 14px rgba(31, 38, 135, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 .nav-links { display: flex; gap: 32px; }
 .nav-links a {
   color: var(--t2); text-decoration: none; font-size: 0.88rem; font-weight: 650;
   transition: color 0.2s; padding: 6px 14px; border-radius: 999px;
 }
-.nav-links a:hover { color: var(--accent); background: rgba(255, 255, 255, 0.55); }
+.nav-links a:hover { color: var(--accent); background: rgba(255, 255, 255, 0.08); }
 
 /* =========================  Hero  ========================= */
 .hero { padding: 104px 0 36px; text-align: center; }
 .hero-sticker {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 20px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--glass-shadow);
   font-size: 0.8rem; font-weight: 700; color: var(--t2);
@@ -121,14 +121,14 @@ body::before {
   color: var(--t1);
 }
 .hero h1 .mark {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(168, 85, 247, 0.14));
-  color: #5548d9;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(168, 85, 247, 0.22));
+  color: #c7d2fe;
   padding: 2px 18px; border-radius: 18px;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 .hero h1 .mark-blue {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(6, 182, 212, 0.13));
-  color: #0284c7;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.26), rgba(6, 182, 212, 0.2));
+  color: #7dd3fc;
   padding: 2px 18px; border-radius: 18px;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
@@ -154,14 +154,14 @@ body::before {
 }
 .btn-yellow:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(99, 102, 241, 0.45); }
 .btn-white {
-  background: rgba(255, 255, 255, 0.55); color: var(--t1);
-  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08); color: var(--t1);
+  border-color: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--glass-shadow);
 }
 .btn-white:hover {
-  background: rgba(255, 255, 255, 0.8); transform: translateY(-3px);
-  box-shadow: 0 16px 40px rgba(31, 38, 135, 0.16);
+  background: rgba(255, 255, 255, 0.14); transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 .btn:active { transform: translateY(0); }
 
@@ -198,18 +198,18 @@ body::before {
   overflow: hidden; transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
   display: flex; flex-direction: column;
 }
-.source-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(31, 38, 135, 0.2); }
+.source-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
 .source-head {
   display: flex; align-items: center; gap: 13px;
   padding: 20px 20px 18px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-  background: linear-gradient(135deg, rgba(255,255,255,0.42), rgba(255,255,255,0.12));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01));
 }
 .source-avatar {
   width: 52px; height: 52px; border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,255,255,0.55));
-  border: 1px solid rgba(255,255,255,0.95);
-  box-shadow: 0 10px 24px rgba(99,102,241,0.18), inset 0 1px 2px rgba(255,255,255,0.9);
+  background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.12);
   display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
   flex-shrink: 0;
 }
@@ -220,8 +220,8 @@ body::before {
   margin-left: auto; flex-shrink: 0; align-self: flex-start;
   font-size: 0.68rem; font-weight: 800; color: var(--accent);
   padding: 5px 11px; border-radius: 999px;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.34);
   white-space: nowrap;
 }
 .source-links { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 16px; flex: 1; }
@@ -230,11 +230,11 @@ body::before {
   min-width: 0; cursor: pointer;
   display: flex; align-items: center; gap: 10px;
   padding: 10px 11px; border-radius: 14px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s;
 }
-.source-link:hover { background: rgba(255,255,255,0.85); transform: translateX(3px); box-shadow: 0 6px 18px rgba(31,38,135,0.08); }
+.source-link:hover { background: rgba(255,255,255,0.1); transform: translateX(3px); box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
 /* 主力线路：紫色渐变高亮 */
 .source-link[data-recommended] {
   background: var(--grad);
@@ -252,7 +252,7 @@ body::before {
 .url {
   flex: 1; min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-family: var(--sans); font-size: 0.76rem; font-weight: 650; color: #64748b;
+  font-family: var(--sans); font-size: 0.76rem; font-weight: 650; color: #9aa8c4;
   transition: color 0.18s;
 }
 .source-link[data-recommended] .url { color: rgba(255,255,255,0.92); }
@@ -260,7 +260,7 @@ body::before {
 .source-link[data-recommended]:hover .url { color: #fff; }
 .copy-btn {
   border: 1px solid rgba(99, 102, 241, 0.22);
-  background: rgba(255, 255, 255, 0.7); cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); cursor: pointer;
   color: var(--accent); border-radius: 10px;
   transition: all 0.18s; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -284,25 +284,25 @@ body::before {
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(26px) saturate(1.7);
   -webkit-backdrop-filter: blur(26px) saturate(1.7);
-  box-shadow: 0 22px 64px rgba(31, 38, 135, 0.14);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.45);
 }
 .feature-app::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(460px 340px at 4% -10%, rgba(129, 140, 248, 0.3), transparent 64%),
-    radial-gradient(420px 340px at 100% 110%, rgba(244, 114, 182, 0.24), transparent 64%);
+    radial-gradient(460px 340px at 4% -10%, rgba(99, 102, 241, 0.22), transparent 64%),
+    radial-gradient(420px 340px at 100% 110%, rgba(168, 85, 247, 0.16), transparent 64%);
 }
 .feature-main, .feature-side { position: relative; z-index: 1; }
 .feature-main { padding-right: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-.feature-side { padding-left: 36px; border-left: 1px solid rgba(148, 163, 184, 0.28); }
+.feature-side { padding-left: 36px; border-left: 1px solid rgba(255, 255, 255, 0.1); }
 
 .feature-brand { display: flex; align-items: flex-start; gap: 18px; }
 .feature-icon {
   width: 78px; height: 78px; flex-shrink: 0; border-radius: 22px;
   display: flex; align-items: center; justify-content: center; font-size: 2.15rem;
-  background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,255,255,0.58));
-  border: 1px solid rgba(255,255,255,0.95);
-  box-shadow: 0 14px 32px rgba(99,102,241,0.24), inset 0 1px 2px rgba(255,255,255,0.9);
+  background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.12);
 }
 .feature-title-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
 .feature-title-line h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 800; color: var(--t1); letter-spacing: -0.02em; line-height: 1.2; }
@@ -313,11 +313,6 @@ body::before {
   box-shadow: 0 6px 16px rgba(239,68,68,0.28);
 }
 .feature-sub { margin-top: 8px; font-size: 0.85rem; color: var(--t2); line-height: 1.6; }
-.feature-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.feature-pills span {
-  padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: var(--t2);
-  background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.85);
-}
 
 .feature-download {
   display: flex; align-items: center; gap: 14px;
@@ -345,26 +340,26 @@ body::before {
 .compat-item {
   display: flex; align-items: center; gap: 12px;
   padding: 11px 13px; border-radius: 14px;
-  background: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
   transition: transform 0.2s var(--ease), background 0.2s var(--ease);
 }
-.compat-item:hover { transform: translateX(3px); background: rgba(255,255,255,0.82); }
+.compat-item:hover { transform: translateX(3px); background: rgba(255,255,255,0.1); }
 .ci-ico {
   width: 36px; height: 36px; flex-shrink: 0; border-radius: 11px;
   display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
-  background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
 }
 .ci-info { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
 .ci-info b { font-size: 0.8rem; font-weight: 800; color: var(--t1); }
 .ci-info small { font-size: 0.68rem; color: var(--t3); margin-top: 1px; }
 .ci-tag { margin-left: auto; flex-shrink: 0; font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
-.compat-item.ok .ci-tag { color: #059669; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.22); }
-.compat-item.no .ci-tag { color: #e11d48; background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.2); }
+.compat-item.ok .ci-tag { color: #34d399; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.34); }
+.compat-item.no .ci-tag { color: #fb7185; background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.3); }
 
 @media (max-width: 860px) {
   .feature-app { grid-template-columns: 1fr; padding: 26px; border-radius: 24px; }
   .feature-main { padding-right: 0; gap: 22px; }
-  .feature-side { padding-left: 0; padding-top: 22px; border-left: none; border-top: 1px solid rgba(148,163,184,0.28); }
+  .feature-side { padding-left: 0; padding-top: 22px; border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
 }
 @media (max-width: 480px) {
   .feature-app { padding: 20px; }
@@ -380,17 +375,17 @@ body::before {
   overflow: hidden; display: flex; flex-direction: column;
   transition: all 0.3s var(--ease);
 }
-.app-card:hover { transform: translateY(-4px); background: var(--glass-strong); box-shadow: 0 18px 50px rgba(31, 38, 135, 0.18); }
+.app-card:hover { transform: translateY(-4px); background: var(--glass-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
 .app-card-header {
   display: flex; align-items: center; gap: 12px;
-  padding: 16px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.25);
+  padding: 16px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
 }
 .app-icon {
   width: 40px; height: 40px; border-radius: 12px; font-size: 1.15rem;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 16px rgba(31, 38, 135, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .app-card-header h3 { font-size: 0.99rem; font-weight: 800; color: var(--t1); letter-spacing: -0.01em; }
@@ -425,15 +420,15 @@ body::before {
 .guide-cta-card {
   display: flex; align-items: center; gap: 10px;
   padding: 11px 13px; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   text-decoration: none; transition: all 0.2s var(--ease);
 }
-.guide-cta-card:hover { background: rgba(255, 255, 255, 0.75); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(31, 38, 135, 0.14); }
+.guide-cta-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
 .guide-cta-icon {
   width: 32px; height: 32px; border-radius: 10px; font-size: 0.92rem;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .guide-cta-card h4 { font-size: 0.83rem; font-weight: 750; color: var(--t1); }
@@ -444,8 +439,8 @@ body::before {
 /* 与 OK影视 教程一致的说明 */
 .guide-note {
   padding: 11px 13px; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px dashed rgba(148, 163, 184, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(148, 163, 184, 0.3);
   font-size: 0.8rem; font-weight: 650; color: var(--t2);
   text-align: center; line-height: 1.7;
 }
@@ -453,7 +448,7 @@ body::before {
 /* =========================  教程弹窗  ========================= */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 900;
-  background: rgba(30, 27, 75, 0.25);
+  background: rgba(2, 6, 16, 0.62);
   backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
   display: flex; align-items: center; justify-content: center; padding: 24px;
   opacity: 0; visibility: hidden; transition: opacity 0.28s var(--ease), visibility 0.28s;
@@ -461,28 +456,28 @@ body::before {
 .modal-overlay.open { opacity: 1; visibility: visible; }
 .modal {
   width: min(680px, 94vw); max-height: 86vh;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(18, 25, 44, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 26px;
   backdrop-filter: blur(32px) saturate(1.7); -webkit-backdrop-filter: blur(32px) saturate(1.7);
-  box-shadow: 0 30px 90px rgba(31, 38, 135, 0.28);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
   display: flex; flex-direction: column; overflow: hidden;
   transform: translateY(16px) scale(0.98); transition: transform 0.28s var(--ease);
 }
 .modal-overlay.open .modal { transform: translateY(0) scale(1); }
 .modal-header {
   flex-shrink: 0; display: flex; align-items: center; gap: 14px;
-  padding: 20px 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.3);
+  padding: 20px 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
 }
 .modal-title { font-size: 1.12rem; font-weight: 800; color: var(--t1); letter-spacing: -0.01em; }
 .modal-close {
   margin-left: auto; flex-shrink: 0;
   width: 34px; height: 34px; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.5); color: var(--t2);
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.08); color: var(--t2);
   font-size: 1rem; cursor: pointer; transition: all 0.2s;
 }
-.modal-close:hover { color: var(--t1); background: #fff; transform: rotate(90deg); }
+.modal-close:hover { color: var(--t1); background: rgba(255,255,255,0.16); transform: rotate(90deg); }
 .modal-body { flex: 1; min-height: 0; }
 .modal-scroll { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 26px; display: block; }
 /* gap 生效于直接子元素，而 .modal-step 在内层 .modal-body 中，故用 margin 补间距 */
@@ -491,8 +486,8 @@ body::before {
 .modal-step-title {
   display: flex; align-items: center;
   padding: 15px 18px; font-size: 0.86rem; font-weight: 750; color: var(--t1);
-  background: rgba(255, 255, 255, 0.35);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .modal-step img {
   display: block; width: 100%; box-sizing: border-box;
@@ -659,9 +654,9 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .source-card, .app-card, .modal, .modal-step, .nav, .hero-sticker,
   .btn-white, .toast, .guide-cta-card {
-    background: #ffffff;
+    background: #1a2338;
   }
-  .nav { background: rgba(255, 255, 255, 0.97); }
+  .nav { background: rgba(14, 20, 38, 0.97); }
   .toast { background: #334155; }
 }
 /* iOS 安全区 */
@@ -703,8 +698,8 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 .sp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
 .sp-name { font-size: 0.78rem; font-weight: 650; color: var(--t1); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-en { font-size: 0.63rem; font-weight: 600; color: var(--t3); margin-left: 5px; letter-spacing: 0.03em; }
-.sp-yes { font-size: 0.73rem; font-weight: 750; color: #059669; flex-shrink: 0; }
-.sp-no { font-size: 0.73rem; font-weight: 750; color: #dc2626; flex-shrink: 0; }
+.sp-yes { font-size: 0.73rem; font-weight: 750; color: #34d399; flex-shrink: 0; }
+.sp-no { font-size: 0.73rem; font-weight: 750; color: #f87171; flex-shrink: 0; }
 .app-card { width: 100%; min-width: 0; }
 .app-card-body { width: 100%; min-width: 0; }
 
@@ -715,10 +710,10 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .nav { background: rgba(255, 255, 255, 0.92); }
-  .hero-sticker, .btn-white, .source-card, .app-card, .modal-step { background: rgba(255, 255, 255, 0.88); }
-  .modal-overlay { background: rgba(30, 27, 75, 0.48); }
-  .modal { background: rgba(255, 255, 255, 0.96); }
+  .nav { background: rgba(12, 18, 34, 0.94); }
+  .hero-sticker, .btn-white, .source-card, .app-card, .modal-step { background: rgba(20, 28, 50, 0.92); }
+  .modal-overlay { background: rgba(2, 6, 16, 0.72); }
+  .modal { background: rgba(17, 24, 42, 0.96); }
 }
 
 /* =========================  流畅度优化  ========================= */
@@ -733,7 +728,7 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 .source-card:hover, .app-card:hover {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(26, 35, 60, 0.96);
 }
 
 /* 3) 滚动进行中临时降级实时毛玻璃：用近乎纯白底顶替，停下后立即恢复玻璃。
@@ -750,7 +745,7 @@ html.is-scrolling .modal {
 }
 html.is-scrolling .source-card,
 html.is-scrolling .app-card,
-html.is-scrolling .feature-app { background: rgba(255, 255, 255, 0.88); }
+html.is-scrolling .feature-app { background: rgba(16, 23, 42, 0.94); }
 
 /* 尊重减少动态偏好 */
 @media (prefers-reduced-motion: reduce) {
@@ -825,10 +820,6 @@ html.is-scrolling .feature-app { background: rgba(255, 255, 255, 0.88); }
               <span class="feature-badge">推荐</span>
             </div>
             <p class="feature-sub">专为电视大屏打造，清爽观影体验</p>
-            <div class="feature-pills">
-              <span>📺 安卓TV/安卓移动端/投影仪</span>
-              <span>🖥️ 电脑模拟器</span>
-            </div>
           </div>
         </div>
         <div class="feature-action">
@@ -840,12 +831,12 @@ html.is-scrolling .feature-app { background: rgba(255, 255, 255, 0.88); }
           <div class="feature-guides">
             <a href="javascript:void(0)" class="guide-cta-card" data-modal="okTvModal">
               <div class="guide-cta-icon">📺</div>
-              <div><h4>电视端图文教程</h4><p>步骤图解 · 共 6 步</p></div>
+              <div><h4>电视端图文教程</h4><p>步骤图解 · 共 8 步</p></div>
               <div class="guide-cta-arrow">›</div>
             </a>
             <a href="javascript:void(0)" class="guide-cta-card" data-modal="okPhoneModal">
               <div class="guide-cta-icon">📱</div>
-              <div><h4>手机端图文教程</h4><p>步骤图解 · 共 5 步</p></div>
+              <div><h4>手机端图文教程</h4><p>步骤图解 · 共 4 步</p></div>
               <div class="guide-cta-arrow">›</div>
             </a>
           </div>
@@ -938,16 +929,18 @@ html.is-scrolling .feature-app { background: rgba(255, 255, 255, 0.88); }
 <div class="modal-overlay" id="okTvModal" role="dialog" aria-modal="true" aria-labelledby="okTvTitle">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="okTvTitle">📺 OK影视 · 电视端使用教程</div>
+      <div class="modal-title" id="okTvTitle">📺 liuOk影视 · 电视端使用教程</div>
       <button class="modal-close" data-close-modal aria-label="关闭">✕</button>
     </div>
     <div class="modal-scroll"><div class="modal-body">
-      <div class="modal-step"><div class="modal-step-title">STEP 01 · 点击设置按键</div><img class="tut-img" data-src="tut/ok-tv-01.webp" width="1080" height="608" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 02 · 点击点播栏</div><img class="tut-img" data-src="tut/ok-tv-02.webp" width="1080" height="608" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 03 · 手机扫描二维码</div><img class="tut-img" data-src="tut/ok-tv-03.webp" width="1080" height="608" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 04 · 手机界面</div><img class="tut-img" data-src="tut/ok-tv-04.webp" width="1080" height="2228" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 05 · 遥控器点击确定</div><img class="tut-img" data-src="tut/ok-tv-05.webp" width="1080" height="608" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 06 · 成功界面</div><img class="tut-img" data-src="tut/ok-tv-06.webp" width="1080" height="608" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 01 · 点击设置按键</div><img class="tut-img" data-src="tut/ok-tv-01.webp" width="1771" height="996" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 02 · 点击点播栏</div><img class="tut-img" data-src="tut/ok-tv-02.webp" width="1771" height="996" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 03 · 点击远程输入</div><img class="tut-img" data-src="tut/ok-tv-03.webp" width="1771" height="996" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 04 · 手机扫描二维码</div><img class="tut-img" data-src="tut/ok-tv-04.webp" width="1771" height="996" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 05 · 手机界面</div><img class="tut-img" data-src="tut/ok-tv-05.webp" width="996" height="1771" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 06 · 粘贴接口和输入接口名称</div><img class="tut-img" data-src="tut/ok-tv-06.webp" width="996" height="1771" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 07 · 遥控器点击确定</div><img class="tut-img" data-src="tut/ok-tv-07.webp" width="1771" height="996" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 08 · 成功界面</div><img class="tut-img" data-src="tut/ok-tv-08.webp" width="1771" height="996" alt="步骤图" decoding="async" /></div>
     </div></div>
   </div>
 </div>
@@ -955,15 +948,14 @@ html.is-scrolling .feature-app { background: rgba(255, 255, 255, 0.88); }
 <div class="modal-overlay" id="okPhoneModal" role="dialog" aria-modal="true" aria-labelledby="okPhoneTitle">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="okPhoneTitle">📱 OK影视 · 手机端使用教程</div>
+      <div class="modal-title" id="okPhoneTitle">📱 liuOk影视 · 手机端使用教程</div>
       <button class="modal-close" data-close-modal aria-label="关闭">✕</button>
     </div>
     <div class="modal-scroll"><div class="modal-body">
-      <div class="modal-step"><div class="modal-step-title">STEP 01 · 点击下方齿轮按键</div><img class="tut-img" data-src="tut/ok-phone-01.webp" width="1080" height="2228" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 02 · 点击点播栏位置</div><img class="tut-img" data-src="tut/ok-phone-02.webp" width="1080" height="2228" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 03 · 长按框内粘贴接口</div><img class="tut-img" data-src="tut/ok-phone-03.webp" width="1080" height="2228" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 04 · 粘贴后点确定</div><img class="tut-img" data-src="tut/ok-phone-04.webp" width="1080" height="2228" alt="步骤图" decoding="async" /></div>
-      <div class="modal-step"><div class="modal-step-title">STEP 05 · 成功界面</div><img class="tut-img" data-src="tut/ok-phone-05.webp" width="1080" height="2228" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 01 · 点击下方齿轮按键</div><img class="tut-img" data-src="tut/ok-phone-01.webp" width="1080" height="1920" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 02 · 长按框内粘贴接口</div><img class="tut-img" data-src="tut/ok-phone-02.webp" width="1080" height="1920" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 03 · 复制粘贴后点击确定</div><img class="tut-img" data-src="tut/ok-phone-03.webp" width="1080" height="1920" alt="步骤图" decoding="async" /></div>
+      <div class="modal-step"><div class="modal-step-title">STEP 04 · 成功界面</div><img class="tut-img" data-src="tut/ok-phone-04.webp" width="1080" height="1920" alt="步骤图" decoding="async" /></div>
     </div></div>
   </div>
 </div>
