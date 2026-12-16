@@ -165,32 +165,6 @@ body::before {
 }
 .btn:active { transform: translateY(0); }
 
-/* =========================  跑马灯（保留元素·玻璃皮肤）  ========================= */
-.marquee {
-  margin-top: 36px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0.2) 70%, rgba(255, 255, 255, 0.06));
-  backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7);
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.04);
-  color: var(--t1);
-  overflow: hidden; white-space: nowrap; padding: 18px 0;
-  font-size: 0.92rem; font-weight: 800; letter-spacing: 0.24em;
-  text-transform: uppercase;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.marquee .hl {
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  font-size: 0.85rem; opacity: 0.9;
-}
-.marquee span { display: inline-block; margin: 0 36px; }
-.mq-ghost { color: transparent; -webkit-text-stroke: 1px rgba(71, 85, 105, 0.6); }
-.mq-solid { color: var(--t1); }
-.mq-brand { color: var(--accent); }
-.marquee-inner { display: inline-block; animation: scroll 30s linear infinite; }
-@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
 /* =========================  Section  ========================= */
 .section { padding: 84px 0; }
 #sources { padding-top: 60px; }
@@ -217,78 +191,190 @@ body::before {
   box-shadow: var(--glass-shadow);
 }
 
-/* =========================  接口卡片  ========================= */
+/* =========================  接口卡片（展示卡风格）  ========================= */
 .source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .source-card {
-  min-width: 0; border-radius: var(--radius);
-  overflow: hidden; transition: all 0.3s var(--ease);
+  min-width: 0; border-radius: 26px;
+  overflow: hidden; transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
+  display: flex; flex-direction: column;
 }
-.source-card:hover { transform: translateY(-4px); background: var(--glass-strong); box-shadow: 0 18px 50px rgba(31, 38, 135, 0.18); }
+.source-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(31, 38, 135, 0.2); }
 .source-head {
   display: flex; align-items: center; gap: 13px;
-  padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.25);
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  background: linear-gradient(135deg, rgba(255,255,255,0.42), rgba(255,255,255,0.12));
 }
 .source-avatar {
-  width: 42px; height: 42px; border-radius: 13px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 4px 12px rgba(31, 38, 135, 0.1);
-  display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+  width: 52px; height: 52px; border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,255,255,0.55));
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: 0 10px 24px rgba(99,102,241,0.18), inset 0 1px 2px rgba(255,255,255,0.9);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
   flex-shrink: 0;
 }
 .source-info { min-width: 0; }
-.source-info h3 { font-size: 1rem; font-weight: 750; color: var(--t1); letter-spacing: -0.01em; }
-.note { font-size: 0.75rem; color: var(--t2); margin-top: 1px; }
+.source-info h3 { font-size: 1.05rem; font-weight: 800; color: var(--t1); letter-spacing: -0.01em; line-height: 1.3; }
+.note { font-size: 0.74rem; color: var(--t2); margin-top: 2px; font-weight: 600; }
 .link-count {
-  margin-left: auto; flex-shrink: 0;
-  font-size: 0.7rem; font-weight: 700; color: var(--accent);
-  padding: 4px 12px; border-radius: 999px;
+  margin-left: auto; flex-shrink: 0; align-self: flex-start;
+  font-size: 0.68rem; font-weight: 800; color: var(--accent);
+  padding: 5px 11px; border-radius: 999px;
   background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  white-space: nowrap;
 }
-.source-links { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px 14px 14px; }
+.source-links { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 16px; flex: 1; }
 .source-link {
   position: relative;
   min-width: 0; cursor: pointer;
   display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px 9px 30px; border-radius: 12px;
-  background: transparent; border: 1px solid transparent;
-  transition: background 0.18s, border-color 0.18s;
+  padding: 10px 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s;
 }
-.source-link:hover { background: rgba(255, 255, 255, 0.65); border-color: rgba(255, 255, 255, 0.9); }
+.source-link:hover { background: rgba(255,255,255,0.85); transform: translateX(3px); box-shadow: 0 6px 18px rgba(31,38,135,0.08); }
+/* 主力线路：紫色渐变高亮 */
+.source-link[data-recommended] {
+  background: var(--grad);
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(99,102,241,0.28);
+}
+.source-link[data-recommended]:hover { box-shadow: 0 14px 30px rgba(99,102,241,0.4); }
 .line-label {
-  flex-shrink: 0; width: 88px;
-  font-size: 0.75rem; font-weight: 700; color: var(--t2);
+  flex-shrink: 0; width: 80px;
+  font-size: 0.72rem; font-weight: 800; color: var(--t2);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   transition: color 0.18s;
 }
-.source-link[data-recommended] .line-label { color: var(--accent); }
-.source-link[data-recommended]::before {
-  content: '✦'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-  font-size: 0.68rem; color: var(--accent2);
-}
+.source-link[data-recommended] .line-label { color: #fff; }
 .url {
   flex: 1; min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: #64748b;
+  font-family: var(--sans); font-size: 0.76rem; font-weight: 650; color: #64748b;
   transition: color 0.18s;
 }
+.source-link[data-recommended] .url { color: rgba(255,255,255,0.92); }
 .source-link:hover .url { color: var(--accent); }
+.source-link[data-recommended]:hover .url { color: #fff; }
 .copy-btn {
   border: 1px solid rgba(99, 102, 241, 0.22);
-  background: rgba(99, 102, 241, 0.08); cursor: pointer;
+  background: rgba(255, 255, 255, 0.7); cursor: pointer;
   color: var(--accent); border-radius: 10px;
   transition: all 0.18s; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 32px; height: 28px;
+  width: 32px; height: 30px;
 }
+.source-link[data-recommended] .copy-btn { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.45); color: #fff; }
 .source-link:hover .copy-btn { border-color: rgba(99, 102, 241, 0.4); }
 .copy-btn:hover { color: #fff; background: var(--grad); border-color: transparent; }
 .copy-btn.done { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; border-color: transparent; }
 
 /* =========================  下载区  ========================= */
+/* ===== 主推应用 · 强化展示区 ===== */
+.feature-app {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  border-radius: 30px;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(26px) saturate(1.7);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  box-shadow: 0 22px 64px rgba(31, 38, 135, 0.14);
+}
+.feature-app::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(460px 340px at 4% -10%, rgba(129, 140, 248, 0.3), transparent 64%),
+    radial-gradient(420px 340px at 100% 110%, rgba(244, 114, 182, 0.24), transparent 64%);
+}
+.feature-main, .feature-side { position: relative; z-index: 1; }
+.feature-main { padding-right: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.feature-side { padding-left: 36px; border-left: 1px solid rgba(148, 163, 184, 0.28); }
+
+.feature-brand { display: flex; align-items: flex-start; gap: 18px; }
+.feature-icon {
+  width: 78px; height: 78px; flex-shrink: 0; border-radius: 22px;
+  display: flex; align-items: center; justify-content: center; font-size: 2.15rem;
+  background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,255,255,0.58));
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: 0 14px 32px rgba(99,102,241,0.24), inset 0 1px 2px rgba(255,255,255,0.9);
+}
+.feature-title-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
+.feature-title-line h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 800; color: var(--t1); letter-spacing: -0.02em; line-height: 1.2; }
+.feature-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  font-size: 0.68rem; font-weight: 800; color: #fff; white-space: nowrap;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  box-shadow: 0 6px 16px rgba(239,68,68,0.28);
+}
+.feature-sub { margin-top: 8px; font-size: 0.85rem; color: var(--t2); line-height: 1.6; }
+.feature-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.feature-pills span {
+  padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: var(--t2);
+  background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.85);
+}
+
+.feature-download {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 18px; border-radius: 16px; text-decoration: none;
+  background: var(--grad); color: #fff;
+  box-shadow: 0 14px 34px rgba(99,102,241,0.34);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.feature-download:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(99,102,241,0.46); }
+.feature-download:active { transform: translateY(0); }
+.fd-ico { font-size: 1.5rem; line-height: 1; }
+.fd-text { display: flex; flex-direction: column; line-height: 1.35; }
+.fd-text b { font-size: 0.92rem; font-weight: 800; }
+.fd-text small { font-size: 0.7rem; opacity: 0.82; margin-top: 2px; }
+.fd-arrow { margin-left: auto; font-size: 1.3rem; font-weight: 700; transition: transform 0.22s var(--ease); }
+.feature-download:hover .fd-arrow { transform: translateX(4px); }
+.feature-guides { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+.feature-guides .guide-cta-card { padding: 15px 16px; }
+.feature-meta { margin-top: 22px; font-size: 0.72rem; color: var(--t3); font-weight: 650; letter-spacing: 0.02em; }
+
+.feature-side-head { margin-bottom: 16px; }
+.fs-kicker { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); }
+.feature-side-head h4 { margin-top: 4px; font-size: 1.02rem; font-weight: 800; color: var(--t1); }
+.compat-grid { display: flex; flex-direction: column; gap: 10px; }
+.compat-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 13px; border-radius: 14px;
+  background: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.85);
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+.compat-item:hover { transform: translateX(3px); background: rgba(255,255,255,0.82); }
+.ci-ico {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+  background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.9);
+}
+.ci-info { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.ci-info b { font-size: 0.8rem; font-weight: 800; color: var(--t1); }
+.ci-info small { font-size: 0.68rem; color: var(--t3); margin-top: 1px; }
+.ci-tag { margin-left: auto; flex-shrink: 0; font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+.compat-item.ok .ci-tag { color: #059669; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.22); }
+.compat-item.no .ci-tag { color: #e11d48; background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.2); }
+
+@media (max-width: 860px) {
+  .feature-app { grid-template-columns: 1fr; padding: 26px; border-radius: 24px; }
+  .feature-main { padding-right: 0; gap: 22px; }
+  .feature-side { padding-left: 0; padding-top: 22px; border-left: none; border-top: 1px solid rgba(148,163,184,0.28); }
+}
+@media (max-width: 480px) {
+  .feature-app { padding: 20px; }
+  .feature-brand { gap: 13px; }
+  .feature-icon { width: 60px; height: 60px; font-size: 1.75rem; border-radius: 18px; }
+  .feature-download { padding: 13px 15px; }
+}
 .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+/* 只保留一张 App 卡片时：居中展示 */
+.app-grid > .app-card:only-child { grid-column: 1 / -1; width: min(100%, 420px); margin-inline: auto; justify-self: center; }
 .app-card {
   border-radius: var(--radius);
   overflow: hidden; display: flex; flex-direction: column;
@@ -561,7 +647,6 @@ body::before {
 /* 减少动态偏好 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .marquee-inner { animation-duration: 60s !important; }
 }
 
 /* =========================  移动端增强  ========================= */
@@ -572,12 +657,11 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 }
 /* 不支持 backdrop-filter 的浏览器兜底：提高玻璃不透明度保证可读 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .source-card, .app-card, .modal, .modal-step, .nav, .marquee, .hero-sticker,
+  .source-card, .app-card, .modal, .modal-step, .nav, .hero-sticker,
   .btn-white, .toast, .guide-cta-card {
     background: #ffffff;
   }
   .nav { background: rgba(255, 255, 255, 0.97); }
-  .marquee { background: #334155; color: #fff; }
   .toast { background: #334155; }
 }
 /* iOS 安全区 */
@@ -585,9 +669,6 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
   .toast { bottom: max(34px, env(safe-area-inset-bottom)); }
 }
 .toast { max-width: calc(100vw - 40px); text-align: center; }
-/* 跑马灯 GPU 合成 */
-.marquee { contain: paint; }
-.marquee-inner { transform: translateZ(0); }
 /* 触屏设备：hover 态不粘滞 */
 @media (hover: none) {
   .nav-links a:hover { background: transparent; }
@@ -596,19 +677,15 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 
 /* ---------- 移动端流畅性：降低玻璃合成开销 ---------- */
 @media (max-width: 768px) {
-  .source-card, .app-card, .dm-panel, .dm-card, .modal, .modal-step,
+  .source-card, .app-card, .modal, .modal-step,
   .hero-sticker, .guide-cta-card, .btn-white, .toast {
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .nav { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .marquee { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   /* 弹窗滚动：iOS 动量滚动 + 防滚动穿透 */
   .modal-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-  /* 触控目标下限 */
-  .dm-copy, .dm-test { padding: 10px 18px; }
-  .dm-badge { white-space: nowrap; }
 }
-/* 极小屏：dm-badge 保持右对齐，名字截断；导航紧凑 */
+/* 极小屏：导航紧凑 */
 @media (max-width: 375px) {
   .nav-inner { height: 52px; }
   .brand { font-size: 0.86rem; gap: 7px; }
@@ -619,122 +696,6 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 /* 折叠屏外屏等极窄设备：隐藏导航链接保布局 */
 @media (max-width: 300px) {
   .nav-links { display: none; }
-}
-
-/* =========================  弹幕配置加速链接  ========================= */
-.dm-panel {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  box-shadow: var(--glass-shadow);
-  border-radius: var(--radius);
-  padding: 26px;
-}
-.dm-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
-.dm-panel-title { font-size: 1.15rem; font-weight: 800; color: var(--t1); }
-.dm-panel-desc { font-size: 0.82rem; color: var(--t2); margin-bottom: 20px; }
-.dm-panel-desc b { font-weight: 800; color: var(--t1); }
-.dm-run {
-  padding: 11px 26px; border-radius: 999px; border: none;
-  background: var(--grad); color: #fff; font-family: var(--sans);
-  font-size: 0.88rem; font-weight: 750; cursor: pointer;
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
-  transition: all 0.2s var(--ease); flex-shrink: 0;
-}
-.dm-run:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(99, 102, 241, 0.45); }
-.dm-run:disabled { opacity: 0.6; cursor: wait; transform: none; }
-.dm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.dm-card {
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: var(--radius-sm);
-  padding: 16px 18px;
-  transition: background 0.2s;
-}
-.dm-card:hover { background: rgba(255, 255, 255, 0.62); }
-.dm-card-head { display: flex; align-items: center; gap: 10px; }
-.dm-name { font-size: 0.92rem; font-weight: 750; color: var(--t1); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dm-badge {
-  margin-left: auto; flex-shrink: 0;
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
-  padding: 3px 11px; border-radius: 999px;
-  background: rgba(100, 116, 139, 0.12); color: var(--t2);
-  border: 1px solid rgba(100, 116, 139, 0.2);
-}
-.dm-badge.testing { background: rgba(99, 102, 241, 0.12); color: var(--accent); border-color: rgba(99, 102, 241, 0.3); animation: dmPulse 1s ease infinite; }
-.dm-badge.ok { background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); }
-.dm-badge.fail { background: rgba(239, 68, 68, 0.1); color: #dc2626; border-color: rgba(239, 68, 68, 0.28); }
-@keyframes dmPulse { 50% { opacity: 0.55; } }
-.dm-desc { font-size: 0.76rem; color: var(--t2); margin-top: 3px; }
-.dm-url {
-  margin-top: 10px; padding: 10px 13px;
-  background: rgba(15, 23, 42, 0.045);
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 10px;
-  font-size: 0.76rem; font-weight: 550; color: #475569;
-  word-break: break-all; line-height: 1.55;
-}
-.dm-actions { display: flex; gap: 9px; margin-top: 12px; }
-.dm-copy, .dm-test {
-  padding: 8px 18px; border-radius: 10px; cursor: pointer;
-  font-family: var(--sans); font-size: 0.78rem; font-weight: 700;
-  transition: all 0.18s;
-}
-.dm-copy {
-  background: rgba(100, 116, 139, 0.08); color: var(--t1);
-  border: 1px solid rgba(100, 116, 139, 0.25);
-}
-.dm-copy:hover { background: rgba(100, 116, 139, 0.16); transform: translateY(-1px); }
-.dm-copy.done { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; border-color: transparent; }
-.dm-test {
-  background: rgba(99, 102, 241, 0.1); color: var(--accent);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-}
-.dm-test:hover { background: var(--grad); color: #fff; border-color: transparent; }
-.dm-note { margin-top: 18px; font-size: 0.76rem; color: var(--t3); }
-.dm-tip {
-  display: flex; align-items: center; flex-wrap: wrap;
-  padding: 11px 16px; margin-bottom: 16px; border-radius: 12px;
-  font-size: 0.8rem; font-weight: 600; color: #4338ca;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.13), rgba(168, 85, 247, 0.11));
-  border: 1px solid rgba(99, 102, 241, 0.22);
-}
-.dm-tip b { font-weight: 800; color: #3730a3; }
-.dm-tip[hidden] { display: none; }
-.dm-status { margin-top: 9px; font-size: 0.74rem; line-height: 1.5; color: var(--t3); }
-.dm-status.ok { color: #059669; }
-.dm-status.warn { color: #b45309; }
-.dm-status.fail { color: #dc2626; }
-.dm-status:empty { display: none; }
-.dm-badge.warn { background: rgba(245, 158, 11, 0.14); color: #b45309; border-color: rgba(245, 158, 11, 0.3); }
-/* 使用步骤 */
-.dm-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-.dm-step {
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: var(--radius-sm);
-  padding: 18px 20px;
-}
-.dm-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.dm-step-num {
-  flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--grad); color: #fff;
-  font-size: 0.8rem; font-weight: 800;
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.dm-step h3 { font-size: 0.98rem; font-weight: 750; color: var(--t1); }
-.dm-step p, .dm-step li { font-size: 0.84rem; color: var(--t2); line-height: 1.7; }
-.dm-step b { color: var(--t1); font-weight: 750; }
-.dm-step ul { margin: 6px 0 0; padding-left: 20px; }
-.dm-step li { margin-top: 3px; }
-@media (max-width: 768px) {
-  .dm-guide { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 768px) {
-  .dm-grid { grid-template-columns: minmax(0, 1fr); }
-  .dm-panel { padding: 20px 18px; }
-  .dm-panel-head { flex-direction: column; align-items: stretch; }
-  .dm-run { width: 100%; }
 }
 
 /* 平台支持清单 */
@@ -749,7 +710,7 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 
 /* 移动端：避免多个实时毛玻璃图层占满 GPU 合成资源 */
 @media (max-width: 768px), (prefers-reduced-transparency: reduce) {
-  .nav, .hero-sticker, .btn-white, .marquee,
+  .nav, .hero-sticker, .btn-white,
   .source-card, .app-card, .modal-step, .modal-overlay, .modal {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -758,6 +719,42 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
   .hero-sticker, .btn-white, .source-card, .app-card, .modal-step { background: rgba(255, 255, 255, 0.88); }
   .modal-overlay { background: rgba(30, 27, 75, 0.48); }
   .modal { background: rgba(255, 255, 255, 0.96); }
+}
+
+/* =========================  流畅度优化  ========================= */
+/* 1) 离屏区块跳过渲染：进入视口前不布局/绘制，长页面滚动更省帧。
+      auto 关键字会记住元素上次渲染的真实高度，避免滚动条跳动。 */
+.section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* 2) hover 反馈：带毛玻璃的卡片先关闭实时模糊再位移。
+      backdrop-filter 元素在移动时每帧都要重采样背景，是悬停卡顿的主因；
+      关闭后用近乎纯白的实色顶替，保留上浮手感但不再重算模糊。
+      注意：不在 :hover 上用 will-change（动态建层/销毁层反而更卡）。 */
+.source-card:hover, .app-card:hover {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* 3) 滚动进行中临时降级实时毛玻璃：用近乎纯白底顶替，停下后立即恢复玻璃。
+      弱机/低端 GPU 上滚动帧率提升明显，静止时视觉完全不变。 */
+html.is-scrolling .nav,
+html.is-scrolling .source-card,
+html.is-scrolling .app-card,
+html.is-scrolling .feature-app,
+html.is-scrolling .hero-sticker,
+html.is-scrolling .modal-overlay,
+html.is-scrolling .modal {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.is-scrolling .source-card,
+html.is-scrolling .app-card,
+html.is-scrolling .feature-app { background: rgba(255, 255, 255, 0.88); }
+
+/* 尊重减少动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 </style>
@@ -789,12 +786,6 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
       <a class="btn btn-white" href="#download">📥 下软件</a>
     </div>
   </div>
-  <div class="marquee">
-    <div class="marquee-inner">
-      <span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span><span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span><span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span><span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span>
-      <span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span><span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span><span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span><span class="mq-ghost">4K QUALITY</span><span class="hl">✦</span><span class="mq-solid">TV + MOBILE</span><span class="hl">✦</span><span class="mq-brand">劉OKの影院</span><span class="hl">✦</span>
-    </div>
-  </div>
 </header>
 
 <main>
@@ -815,44 +806,6 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
 <!-- =========================
      下载 · 教程
      ========================= -->
-<section class="section" id="danmu">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="kicker">DANMU CONFIG</span>
-        <h2>弹幕配置</h2>
-      </div>
-    </div>
-    <div class="dm-guide">
-      <div class="dm-step">
-        <div class="dm-step-head"><span class="dm-step-num">1</span><h3>打开设置页</h3></div>
-        <p>打开 FongMi / OK影视，进入右下角<b>设置</b>。找到<b>直播</b>配置栏：</p>
-        <ul>
-          <li>如果你不看直播，推荐把<b>弹幕URL地址接口</b>配置放到<b>直播</b>栏中使用。</li>
-          <li><b>刘OK影视APP</b>不支持使用弹幕配置接口。</li>
-        </ul>
-      </div>
-      <div class="dm-step">
-        <div class="dm-step-head"><span class="dm-step-num">2</span><h3>选一个延迟较低的弹幕在线配置链接</h3></div>
-        <ul>
-          <li><b>先测速</b>：哪条延迟低就用哪条弹幕接口，复制可加载并且延迟低的那条到<b>直播栏</b>中。</li>
-          <li>点击影视<b>直播</b>配置栏，填下面复制的弹幕接口链接，再点<b>确定</b>。</li>
-        </ul>
-      </div>
-    </div>
-    <div class="dm-panel">
-      <div class="dm-panel-head">
-        <div class="dm-panel-title">在线配置加速链接</div>
-        <button class="dm-run" id="dmRunAll">⚡ 并行测速</button>
-      </div>
-      <div class="dm-panel-desc">先点击<b>并行测速</b>，哪条延迟低哪条弹幕地址速度就快。选择延迟最低的一条地址复制到 OK影视 / FongMi 的<b>直播配置栏</b>中即可。</div>
-      <div class="dm-tip" id="dmTip" hidden></div>
-      <div class="dm-grid" id="dmGrid"></div>
-      <div class="dm-note">结果受当前网络、浏览器跨域和加速站状态影响，仅作选链接参考。</div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="download">
   <div class="container">
     <div class="section-head">
@@ -862,80 +815,71 @@ a, button, .source-link, .guide-cta-card, .app-cta, .btn {
       </div>
       <div class="desc">每一步都有截图，照着点就完事</div>
     </div>
-    <div class="app-grid">
-      <article class="app-card">
-        <div class="app-card-header">
-          <div class="app-icon">🎬</div>
+    <div class="feature-app">
+      <div class="feature-main">
+        <div class="feature-brand">
+          <div class="feature-icon">🍿</div>
           <div>
-            <h3>OK影视 APP<span class="app-badge muted">已停更 暂不推荐</span></h3>
-            <div class="sub">电视端 / 手机端 双端支持</div>
+            <div class="feature-title-line">
+              <h3>liuOk影视 APP</h3>
+              <span class="feature-badge">推荐</span>
+            </div>
+            <p class="feature-sub">专为电视大屏打造，清爽观影体验</p>
+            <div class="feature-pills">
+              <span>📺 安卓TV/安卓移动端/投影仪</span>
+              <span>🖥️ 电脑模拟器</span>
+            </div>
           </div>
         </div>
-        <div class="app-card-body">
-      <div class="support-list">
-        <div class="sp-row"><span class="sp-name">安卓手机 / TV / 投影仪<span class="sp-en">Android</span></span><span class="sp-yes">支持 ✅</span></div>
-        <div class="sp-row"><span class="sp-name">电脑模拟器<span class="sp-en">Emulator</span></span><span class="sp-yes">支持 ✅</span></div>
-        <div class="sp-row"><span class="sp-name">苹果 iOS<span class="sp-en">iOS</span></span><span class="sp-no">不支持 ❌</span></div>
-      </div>
-          <a class="app-cta uc" href="https://drive.uc.cn/s/e7b5fd4698704" target="_blank" rel="noopener">☁️ UC 网盘下载 · Pro 版本</a>
-          <a href="javascript:void(0)" class="guide-cta-card" data-modal="okTvModal">
-            <div class="guide-cta-icon">📺</div>
-            <div><h4>电视端图文教程</h4><p>步骤图解 · 共 6 步</p></div>
-            <div class="guide-cta-arrow">›</div>
+        <div class="feature-action">
+          <a class="feature-download" href="https://pan.quark.cn/s/2e3889bd222c" target="_blank" rel="noopener">
+            <span class="fd-ico">☁️</span>
+            <span class="fd-text"><b>夸克网盘下载</b><small>立即获取 APK 安装包</small></span>
+            <span class="fd-arrow">→</span>
           </a>
-          <a href="javascript:void(0)" class="guide-cta-card" data-modal="okPhoneModal">
-            <div class="guide-cta-icon">📱</div>
-            <div><h4>手机端图文教程</h4><p>步骤图解 · 共 5 步</p></div>
-            <div class="guide-cta-arrow">›</div>
-          </a>
+          <div class="feature-guides">
+            <a href="javascript:void(0)" class="guide-cta-card" data-modal="okTvModal">
+              <div class="guide-cta-icon">📺</div>
+              <div><h4>电视端图文教程</h4><p>步骤图解 · 共 6 步</p></div>
+              <div class="guide-cta-arrow">›</div>
+            </a>
+            <a href="javascript:void(0)" class="guide-cta-card" data-modal="okPhoneModal">
+              <div class="guide-cta-icon">📱</div>
+              <div><h4>手机端图文教程</h4><p>步骤图解 · 共 5 步</p></div>
+              <div class="guide-cta-arrow">›</div>
+            </a>
+          </div>
+          <div class="feature-meta">✓ 免费使用　✓ 持续更新　✓ 大屏专属优化</div>
         </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-header">
-          <div class="app-icon">🍿</div>
-          <div>
-            <h3>刘OK影视 APP<span class="app-badge">电视端推荐使用</span></h3>
-            <div class="sub">电视端</div>
+      </div>
+      <div class="feature-side">
+        <div class="feature-side-head">
+          <span class="fs-kicker">COMPATIBILITY</span>
+          <h4>设备兼容</h4>
+        </div>
+        <div class="compat-grid">
+          <div class="compat-item ok">
+            <div class="ci-ico">📺</div>
+            <div class="ci-info"><b>安卓 TV / 投影仪</b><small>Android</small></div>
+            <span class="ci-tag">支持 ✅</span>
+          </div>
+          <div class="compat-item ok">
+            <div class="ci-ico">📱</div>
+            <div class="ci-info"><b>安卓手机 / 移动端</b><small>Android Mobile</small></div>
+            <span class="ci-tag">支持 ✅</span>
+          </div>
+          <div class="compat-item ok">
+            <div class="ci-ico">🖥️</div>
+            <div class="ci-info"><b>电脑模拟器</b><small>Emulator</small></div>
+            <span class="ci-tag">支持 ✅</span>
+          </div>
+          <div class="compat-item no">
+            <div class="ci-ico">🍎</div>
+            <div class="ci-info"><b>苹果 iOS</b><small>iOS</small></div>
+            <span class="ci-tag">不支持 ❌</span>
           </div>
         </div>
-        <div class="app-card-body">
-      <div class="support-list">
-        <div class="sp-row"><span class="sp-name">安卓 TV / 投影仪<span class="sp-en">Android</span></span><span class="sp-yes">支持 ✅</span></div>
-        <div class="sp-row"><span class="sp-name">电脑模拟器<span class="sp-en">Emulator</span></span><span class="sp-yes">支持 ✅</span></div>
-        <div class="sp-row"><span class="sp-name">苹果 iOS<span class="sp-en">iOS</span></span><span class="sp-no">不支持 ❌</span></div>
       </div>
-          <a class="app-cta qk" href="https://pan.quark.cn/s/2e3889bd222c" target="_blank" rel="noopener">☁️ 夸克网盘下载</a>
-          <p class="guide-note">操作方法与 OK影视一致<br />暂无刘OK影视手机版本，请使用 OK影视 APP 手机版或 NewBox APP 手机版</p>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-header">
-          <div class="app-icon">📦</div>
-          <div>
-            <h3>NewBox APP<span class="app-badge">手机端推荐使用</span></h3>
-            <div class="sub">全新盒子 · 电视端 / 手机端</div>
-          </div>
-        </div>
-        <div class="app-card-body">
-      <div class="support-list">
-        <div class="sp-row"><span class="sp-name">安卓手机 / TV / 投影仪<span class="sp-en">Android</span></span><span class="sp-yes">支持 ✅</span></div>
-        <div class="sp-row"><span class="sp-name">电脑模拟器<span class="sp-en">Emulator</span></span><span class="sp-yes">支持 ✅</span></div>
-        <div class="sp-row"><span class="sp-name">苹果 iOS<span class="sp-en">iOS</span></span><span class="sp-no">不支持 ❌</span></div>
-      </div>
-          <a class="app-cta qk" href="https://pan.quark.cn/s/14731af002a4" target="_blank" rel="noopener">☁️ 夸克网盘下载</a>
-          <a href="javascript:void(0)" class="guide-cta-card" data-modal="nbTvModal">
-            <div class="guide-cta-icon">📺</div>
-            <div><h4>电视端图文教程</h4><p>步骤图解 · 共 5 步</p></div>
-            <div class="guide-cta-arrow">›</div>
-          </a>
-          <a href="javascript:void(0)" class="guide-cta-card" data-modal="nbPhoneModal">
-            <div class="guide-cta-icon">📱</div>
-            <div><h4>手机端图文教程</h4><p>步骤图解 · 共 9 步</p></div>
-            <div class="guide-cta-arrow">›</div>
-          </a>
-        </div>
-      </article>
-
     </div>
   </div>
 </section>
@@ -1498,136 +1442,6 @@ loadData();
 </script>
 
 
-<script>/* =========================  弹幕配置加速链接  ========================= */
-(function () {
-  const DM_LINES = [
-    { name: 'ghfast.top', desc: '常用线路。', url: 'https://ghfast.top/https://raw.githubusercontent.com/goodcommunication/mydm/main/dm.json' },
-    { name: 'gh-proxy.com', desc: '备用线路。', url: 'https://gh-proxy.com/https://raw.githubusercontent.com/goodcommunication/mydm/main/dm.json' },
-    { name: 'ghproxy.net', desc: '备用线路。', url: 'https://ghproxy.net/https://raw.githubusercontent.com/goodcommunication/mydm/main/dm.json' },
-    { name: 'gh.ddlc.top', desc: '备用线路。', url: 'https://gh.ddlc.top/https://raw.githubusercontent.com/goodcommunication/mydm/main/dm.json' },
-    { name: 'gh-proxy.org', desc: '备用线路，公开 GitHub Raw 加速服务。', url: 'https://gh-proxy.org/https://raw.githubusercontent.com/goodcommunication/mydm/main/dm.json' },
-    { name: 'cdn.gh-proxy.org', desc: '备用线路，gh-proxy.org 的 CDN 加速入口。', url: 'https://cdn.gh-proxy.org/https://raw.githubusercontent.com/goodcommunication/mydm/main/dm.json' },
-  ];
 
-  const grid = document.getElementById('dmGrid');
-  const tipEl = document.getElementById('dmTip');
-  const cards = [];
-  let results = [];
-
-  DM_LINES.forEach((l, i) => {
-    const card = create('div', { class: 'dm-card' },
-      create('div', { class: 'dm-card-head' },
-        create('span', { class: 'dm-name' }, `线路 ${i + 1}：${l.name}`),
-        create('span', { class: 'dm-badge', id: `dmBadge${i}` }, '未测试')),
-      create('div', { class: 'dm-desc' }, l.desc),
-      create('div', { class: 'dm-url' }, l.url),
-      create('div', { class: 'dm-status', id: `dmStatus${i}` }),
-      create('div', { class: 'dm-actions' },
-        create('button', { class: 'dm-copy', id: `dmCopy${i}` }, '复制链接'),
-        create('button', { class: 'dm-test', id: `dmTest${i}` }, '单独检测')));
-    grid.append(card);
-    cards.push({ ...l, card, badge: card.querySelector('.dm-badge'), status: card.querySelector('.dm-status') });
-
-    card.querySelector(`#dmCopy${i}`).addEventListener('click', async function () {
-      const ok = await copyText(l.url, '链接');
-      if (!ok) return;
-      this.classList.add('done');
-      this.textContent = '✓ 已复制';
-      setTimeout(() => { this.classList.remove('done'); this.textContent = '复制链接'; }, 1600);
-    });
-    card.querySelector(`#dmTest${i}`).addEventListener('click', () => dmRun(i));
-  });
-
-  function dmSetBadge(i, cls, text) {
-    const b = cards[i].badge;
-    b.className = 'dm-badge' + (cls ? ' ' + cls : '');
-    b.textContent = text;
-  }
-
-  function dmSetStatus(i, cls, text) {
-    const s = cards[i].status;
-    s.className = 'dm-status' + (cls ? ' ' + cls : '');
-    s.textContent = text || '';
-  }
-
-  /* 先按可读方式（cors）请求，能拿到正文就校验是否为弹幕配置；
-     CORS 受限时降级为 no-cors 连通性探测，并明确告知未校验内容。 */
-  async function dmProbe(url) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
-    let t0 = performance.now();
-    try {
-      const res = await fetch(url, { mode: 'cors', cache: 'no-store', signal: ctrl.signal });
-      const ms = Math.round(performance.now() - t0);
-      let body = '';
-      try { body = await res.text(); } catch (err) { body = ''; }
-      clearTimeout(timer);
-      if (!res.ok) return { ms, state: 'fail', msg: '无法加载：服务器返回 HTTP ' + res.status };
-      if (!body) return { ms, state: 'warn', msg: '已连通，但未能读取到配置内容' };
-      try {
-        const json = JSON.parse(body);
-        if (json && Array.isArray(json.sites)) return { ms, state: 'verified', msg: '已校验到配置内容' };
-        return { ms, state: 'warn', msg: '已连通；返回内容不是弹幕配置，请谨慎使用' };
-      } catch (err) {
-        return { ms, state: 'warn', msg: '已连通；返回内容不是有效 JSON，可能被加速站拦截' };
-      }
-    } catch (err) {
-      clearTimeout(timer);
-    }
-
-    const ctrl2 = new AbortController();
-    const timer2 = setTimeout(() => ctrl2.abort(), 8000);
-    t0 = performance.now();
-    try {
-      await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl2.signal });
-      clearTimeout(timer2);
-      return { ms: Math.round(performance.now() - t0), state: 'reachable', msg: '可连通；受跨域限制，浏览器未校验内容，最终以播放器加载为准' };
-    } catch (err) {
-      clearTimeout(timer2);
-      return { ms: null, state: 'fail', msg: '无法加载：请检查网络或换一条线路' };
-    }
-  }
-
-  async function dmRun(i) {
-    dmSetBadge(i, 'testing', '检测中…');
-    dmSetStatus(i, '', '');
-    const r = await dmProbe(cards[i].url);
-    if (r.ms === null) dmSetBadge(i, 'fail', '无法加载');
-    else if (r.state === 'warn') dmSetBadge(i, 'warn', '可加载 · ' + r.ms + ' ms');
-    else dmSetBadge(i, 'ok', '可加载 · ' + r.ms + ' ms');
-    dmSetStatus(i, r.state === 'verified' ? 'ok' : (r.state === 'fail' ? 'fail' : 'warn'), r.msg);
-    return { i, ms: r.ms, state: r.state };
-  }
-
-  function dmUpdateTip() {
-    const usable = results.filter(r => r.ms !== null).sort((a, b) => a.ms - b.ms);
-    if (!usable.length) { tipEl.hidden = true; tipEl.textContent = ''; return; }
-    const best = usable[0];
-    tipEl.hidden = false;
-    tipEl.innerHTML = '当前建议：<b>线路 ' + (best.i + 1) + '：' + DM_LINES[best.i].name + '</b>，耗时约 ' + best.ms + ' ms。';
-  }
-
-  document.getElementById('dmRunAll').addEventListener('click', async function () {
-    this.disabled = true;
-    this.textContent = '⏳ 测速中…';
-    results = [];
-    tipEl.hidden = true;
-    cards.forEach((_, i) => { dmSetBadge(i, 'testing', '检测中…'); dmSetStatus(i, '', ''); });
-    const settled = await Promise.allSettled(cards.map((_, i) => dmRun(i)));
-    settled.forEach(s => { if (s.status === 'fulfilled' && s.value) results.push(s.value); });
-    dmUpdateTip();
-    this.disabled = false;
-    this.textContent = '⚡ 并行测速';
-  });
-
-  /* 跑马灯离开视口时暂停动画（省电省帧） */
-  const mq = document.querySelector('.marquee-inner');
-  if (mq && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      entries.forEach(en => { mq.style.animationPlayState = en.isIntersecting ? 'running' : 'paused'; });
-    }, { threshold: 0 }).observe(document.querySelector('.marquee'));
-  }
-})();
-</script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a509d7b6efd208ac',t:'MTc5MzAyMTcwOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
